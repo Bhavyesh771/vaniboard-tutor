@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaniBoard — Voice-First Classroom Smart-Board Tutor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="board-frame">
+    <!-- Top Smart-Board Bar -->
+    <header class="board-header">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>VaniBoard</h1>
+        <span class="badge">Classroom Voice Tutor • Zero-Key Edition</span>
+      </div>
+      <div class="controls-top">
+        <select id="langSelect" aria-label="Accent and Language">
+          <option value="en-IN" selected>English (India)</option>
+          <option value="hi-IN">Hindi / Hinglish (India)</option>
+          <option value="en-US">English (General)</option>
+        </select>
+        <button id="clearBoardBtn" class="btn-secondary">Clear Board</button>
+      </div>
+    </header>
+
+    <!-- Main Split Smart-Board Workspace -->
+    <main class="board-grid">
+      <!-- Left Panel: Voice Input & Confirmation -->
+      <section class="panel input-panel">
+        <h2>1. Ask by Voice (or Type)</h2>
+        <p class="hint">
+          Tap the mic and speak a Math or Physics problem naturally—for example:
+          <em>"Solve 2x squared minus 7x plus 3 equals 0"</em> or
+          <em>"Find force if mass is 12 kg and acceleration is 4"</em>.
+        </p>
+
+        <div class="mic-area">
+          <button id="micBtn" class="mic-btn" type="button">
+            <span class="mic-icon">🎙️</span>
+            <span id="micBtnText">Tap to Speak</span>
+          </button>
+          <span id="statusText" class="status-idle">Ready for classroom voice input</span>
+        </div>
+
+        <!-- Quick Sample Prompts for Easy Testing / No-Mic Fallback -->
+        <div class="samples">
+          <span>Try sample:</span>
+          <button type="button" class="sample-chip" data-query="Solve 2x^2 - 7x + 3 = 0">Quadratic Eq</button>
+          <button type="button" class="sample-chip" data-query="Find kinetic energy for mass 10 kg and velocity 5 m/s">Kinetic Energy</button>
+          <button type="button" class="sample-chip" data-query="Find force if mass is 15 kg and acceleration is 4">Newton's 2nd Law</button>
+          <button type="button" class="sample-chip" data-query="Calculate (45 * 12) + 180 / 6">Arithmetic</button>
+        </div>
+
+        <!-- Step 2: Confirmation & Noise/Accent Correction Box -->
+        <div class="confirm-box">
+          <div class="confirm-header">
+            <label for="heardInput"><strong>2. Verify What VaniBoard Heard</strong> (Edit if noisy):</label>
+            <span id="confidenceBadge" class="conf-badge">Waiting</span>
+          </div>
+          <textarea
+            id="heardInput"
+            rows="3"
+            placeholder="Your spoken question appears here first so you can fix misheard numbers before solving..."
+          ></textarea>
+          <div class="action-row">
+            <button id="solveBtn" class="btn-primary" type="button">Confirm & Solve on Board →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Ruled Smart-Board Notepad Solution -->
+      <section class="panel notepad-panel">
+        <div class="notepad-header">
+          <h2>3. Step-by-Step Smart-Board Solution</h2>
+          <button id="speakSolutionBtn" class="btn-secondary" type="button" disabled>
+            🔊 Read Aloud
+          </button>
+        </div>
+
+        <div id="solutionSheet" class="ruled-sheet">
+          <div class="empty-state">
+            <p><strong>Welcome to VaniBoard</strong></p>
+            <p>Speak a Math or Physics question on the left, confirm the heard text, and watch the step-by-step solution appear here in large classroom font.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
